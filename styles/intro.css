@@ -56,9 +56,12 @@
 .intro-controls {
     display: flex;
     justify-content: center;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 10px 20px;
     margin-bottom: 28px;
 }
+/* Pixel font at 9px breaks mid-phrase when a row runs out of width — wrap between hints, never inside one */
+.intro-controls span { white-space: nowrap; }
 .intro-controls span {
     font-family: var(--font-pixel);
     font-size: 9px;

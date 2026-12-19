@@ -1,1 +1,10 @@
+# Uncompressed audio masters — only the exported mp3s ship
 audio/*_original.mp3
+
+# macOS archive junk that rides along inside downloaded asset packs
+__MACOSX/
+.DS_Store
+._*
+
+# Machine-local Claude settings
+.claude/settings.local.json

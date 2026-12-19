@@ -12,6 +12,16 @@ const infoPanelInner = document.getElementById(DomId.INFO_PANEL_INNER);
 let activeLabel = null;
 let cachedNearB = null;
 
+/* Width the panel currently steals from the right of the viewport, so the camera can bias
+   away from it. Measured on visibility change and resize — never per frame. */
+let panelInset = 0;
+function measurePanel() {
+    panelInset = infoPanel.classList.contains(DomClass.VISIBLE) ? infoPanel.offsetWidth : 0;
+}
+addEventListener('resize', measurePanel);
+
+export function getPanelInset() { return panelInset; }
+
 function findNearBuilding() {
     const pcx = player.x + player.w / 2;
     const pcy = player.y + player.h / 2;
@@ -43,9 +53,11 @@ export function updatePanel() {
             }
         }
         infoPanel.classList.add(DomClass.VISIBLE);
+        if (!panelInset) measurePanel();
     } else {
         if (activeLabel) play(AudioKey.PANEL_CLOSE);
         infoPanel.classList.remove(DomClass.VISIBLE);
         activeLabel = null;
+        panelInset = 0;
     }
 }

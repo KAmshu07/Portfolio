@@ -31,11 +31,16 @@ const INTRO_PAN_Y_ORIGIN = 0.25;
 const INTRO_PAN_Y_FREQ = 0.7;
 const INTRO_PAN_Y_AMP = 300;
 
-export function followTarget(targetX, targetY, worldW, worldH) {
+/* rightInset — px of viewport hidden behind the info panel. The camera biases left by half of
+   it and may overscroll the world edge by the full width, so buildings at the east boundary
+   (ENGINE, SYSTEMS) stay in the visible half instead of sitting under the panel.
+   dt converts the per-frame lerp into a rate, so follow feel is identical at 30/60/144Hz. */
+export function followTarget(targetX, targetY, worldW, worldH, dt, rightInset = 0) {
     const { w, h } = viewport;
-    camera.x += ((targetX - w / 2) - camera.x) * FOLLOW_LERP;
-    camera.y += ((targetY - h / 2) - camera.y) * FOLLOW_LERP;
-    camera.x = Math.max(0, Math.min(worldW - w, camera.x));
+    const lerp = 1 - Math.pow(1 - FOLLOW_LERP, dt);
+    camera.x += ((targetX + rightInset / 2 - w / 2) - camera.x) * lerp;
+    camera.y += ((targetY - h / 2) - camera.y) * lerp;
+    camera.x = Math.max(0, Math.min(worldW - w + rightInset, camera.x));
     camera.y = Math.max(0, Math.min(worldH - h, camera.y));
 }
 

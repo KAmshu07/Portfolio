@@ -1,56 +1,128 @@
-/* Mobile Warning — redirect to resume on small screens */
+/* Mobile — the village needs a keyboard, the content does not.
+   Below the breakpoint the canvas is dropped and the same chapters render as a page. */
 
-.mobile-warning {
+.mobile-view {
     display: none;
 }
+
 @media (max-width: 768px) {
-    .mobile-warning {
-        display: flex;
-        position: fixed;
-        inset: 0;
-        z-index: 400;
-        background: linear-gradient(180deg, #80b7f7 0%, #6eac51 100%);
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-    }
     .intro, .hud, #game { display: none; }
-    .mobile-warning-content { padding: 30px; max-width: 400px; }
-    .mobile-warning-content h2 {
-        font-family: var(--font-pixel);
-        font-size: 14px;
-        color: var(--teal);
-        margin-bottom: 16px;
-        line-height: 1.6;
+
+    .mobile-view {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background: linear-gradient(180deg, #80b7f7 0%, #6eac51 220px, #6eac51 100%);
+        padding: 0 14px 48px;
     }
-    .mobile-warning-content p {
+
+    /* ── Header ── */
+    .mobile-header {
+        text-align: center;
+        padding: 42px 8px 34px;
+    }
+    .mobile-header h1 {
+        font-family: var(--font-pixel);
+        font-size: 17px;
+        line-height: 1.7;
+        color: #fff;
+        text-shadow: 0 2px 0 rgba(0,0,0,0.35);
+    }
+    .mobile-role {
+        font-family: var(--font-pixel);
+        font-size: 9px;
+        letter-spacing: 1px;
+        color: rgba(255,255,255,0.75);
+        margin-top: 12px;
+    }
+    .mobile-tagline {
         font-size: 14px;
-        color: var(--text-muted);
-        margin-bottom: 24px;
         line-height: 1.6;
+        color: rgba(255,255,255,0.9);
+        max-width: 340px;
+        margin: 18px auto 24px;
     }
     .mobile-resume-btn {
         display: inline-block;
         font-family: var(--font-pixel);
         font-size: 10px;
-        color: var(--bg);
-        background: var(--teal);
-        padding: 14px 24px;
+        color: #fff;
+        background: linear-gradient(180deg, #6ab8b0, #4a9a92);
+        border: 3px solid #3a6a62;
+        border-bottom-width: 5px;
         border-radius: 4px;
-        margin-bottom: 24px;
+        padding: 14px 22px;
         letter-spacing: 1px;
     }
     .mobile-links {
         display: flex;
         justify-content: center;
-        gap: 20px;
+        gap: 22px;
+        margin-top: 22px;
     }
     .mobile-links a {
         font-size: 13px;
-        color: var(--text-muted);
-        border-bottom: 1px solid rgba(255,255,255,0.1);
+        color: rgba(255,255,255,0.85);
+        border-bottom: 1px solid rgba(255,255,255,0.35);
         padding-bottom: 2px;
-        transition: color 0.3s;
     }
-    .mobile-links a:hover { color: var(--teal); }
+    .mobile-note {
+        font-size: 12px;
+        line-height: 1.6;
+        color: rgba(255,255,255,0.6);
+        max-width: 320px;
+        margin: 26px auto 0;
+    }
+
+    /* ── Chapters — reuse the desktop panel's typography, drop its panel chrome ── */
+    .mobile-sections {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    .mobile-section .info-panel-inner {
+        max-height: none;
+        overflow: visible;
+        border: 3px solid #b8956a;
+        border-radius: 6px;
+        padding: 22px 20px;
+    }
+    /* Keyboard prompts mean nothing here — the story is inlined below each section instead. */
+    .mobile-section .story-cue { display: none; }
+
+    .mobile-section .contact-grid { grid-template-columns: 1fr; }
+
+    /* ── Inlined developer story ── */
+    .mobile-story {
+        background: rgba(20, 12, 6, 0.88);
+        border: 2px solid rgba(238, 201, 65, 0.35);
+        border-radius: 6px;
+        margin-top: -6px;
+        padding: 0 16px;
+    }
+    .mobile-story summary {
+        font-family: var(--font-pixel);
+        font-size: 9px;
+        line-height: 1.8;
+        color: var(--gold);
+        padding: 16px 0;
+        cursor: pointer;
+    }
+    .mobile-story[open] summary {
+        border-bottom: 1px solid rgba(238, 201, 65, 0.2);
+        margin-bottom: 6px;
+    }
+    .mobile-chapter { padding: 12px 0; }
+    .mobile-chapter h4 {
+        font-family: var(--font-pixel);
+        font-size: 9px;
+        line-height: 1.7;
+        color: var(--gold);
+        margin-bottom: 8px;
+    }
+    .mobile-chapter p {
+        font-size: 13px;
+        line-height: 1.7;
+        color: rgba(232, 228, 224, 0.82);
+    }
 }

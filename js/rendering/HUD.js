@@ -51,11 +51,18 @@ export function drawBottomHUD(nearB, w, h) {
         ctx.font = `700 ${HUD_LABEL_FONT_SIZE}px ${FONT_PIXEL}`;
         ctx.fillStyle = COLOR_GOLD;
         ctx.fillText(nearB.label, w / 2, h - HUD_LABEL_Y_OFFSET);
-        ctx.font = `400 ${HUD_HINT_FONT_SIZE}px ${FONT_PIXEL}`;
-        ctx.fillStyle = 'rgba(255,255,255,0.6)';
-        const hint = nearB.label === BuildingLabel.CONTACT ? UIText.HUD_CONTACT_HINT : UIText.HUD_EXPLORE_HINT;
-        const storyHint = hasStory(nearB.label) ? '  \u2022  ' + UIText.HUD_STORY_HINT : '';
-        ctx.fillText(hint + storyHint, w / 2, h - HUD_HINT_Y_OFFSET);
+        // nearB exists only while the panel is already open \u2014 the hint line carries what is
+        // still available to press here, never an instruction the player has already followed.
+        const hints = [];
+        if (nearB.label === BuildingLabel.CONTACT) hints.push(UIText.HUD_CONTACT_HINT);
+        if (hasStory(nearB.label)) hints.push(UIText.HUD_STORY_HINT);
+        if (hints.length) {
+            // Gold reads as "there is more here to press" \u2014 the story overlay is the deepest
+            // content on the site and a muted grey line was losing it entirely.
+            ctx.font = `400 ${HUD_HINT_FONT_SIZE}px ${FONT_PIXEL}`;
+            ctx.fillStyle = COLOR_GOLD;
+            ctx.fillText(hints.join('  \u2022  '), w / 2, h - HUD_HINT_Y_OFFSET);
+        }
     } else {
         ctx.font = `400 ${HUD_HINT_FONT_SIZE}px ${FONT_PIXEL}`;
         ctx.fillStyle = 'rgba(255,255,255,0.4)';

@@ -97,6 +97,8 @@ export const DomId = {
     STORY_OVERLAY: 'storyOverlay',
     STORY_CONTENT: 'storyContent',
     ACHIEVE_PANEL: 'achievePanel',
+    MOBILE_VIEW: 'mobileView',
+    MOBILE_SECTIONS: 'mobileSections',
 };
 
 export const DomClass = {
@@ -136,7 +138,6 @@ export const UIText = {
     START_PROMPT: 'Enter the Kingdom',
     LOAD_FAILED: 'Load failed — Download Resume',
     HUD_CONTACT_HINT: '[E] Open resume',
-    HUD_EXPLORE_HINT: 'Walk closer to explore',
     HUD_STORY_HINT: '[F] Developer story',
     HUD_DEFAULT_HINT: 'WASD to move  •  SHIFT to sprint  •  SPACE to follow the wind',
     MUTE_ON: '🔇',

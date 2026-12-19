@@ -20,8 +20,10 @@ const MAX_INTENSITY = 2.5;
 const INTENSITY_RAMP = 0.05;
 const INTENSITY_DECAY = 0.02;
 
-// How quickly the current direction lerps toward the target
-const DIR_LERP_SPEED = 0.015;
+// How quickly the current direction lerps toward the target.
+// 0.04 swings ~90% of the way in under a second — at 0.015 half of the 5s guide pulse was
+// spent turning, so the wind never visibly pointed anywhere before it expired.
+const DIR_LERP_SPEED = 0.04;
 
 // Particle spawn cadence (frames between batches)
 const SPAWN_RATE_GUIDING = 2;

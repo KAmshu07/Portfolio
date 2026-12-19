@@ -53,7 +53,7 @@ export const projectStories = {
             },
             {
                 heading: 'The Team',
-                text: "Seven engineers. 55% of the codebase is mine. Team Lead means architecture decisions, code reviews, sprint planning, and still writing more code than anyone else. The 8 reusable systems were extracted from this project to accelerate the whole team.",
+                text: "Seven engineers. Leading here means owning the architecture, the reviews and the sprint plan — then taking the problems nobody else can unblock. The 8 reusable systems came out of exactly that: each one extracted the second time someone hit the same wall, so the team stopped paying for it twice.",
             },
         ],
     },
