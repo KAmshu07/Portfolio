@@ -177,3 +177,14 @@
     flex-wrap: wrap;
     margin-top: 8px;
 }
+
+/* Gameplay clip inside a building panel or phone section */
+.info-panel-inner .popup-video {
+    display: block;
+    height: 250px;
+    max-width: 100%;
+    margin: 10px auto;
+    border: 2px solid #6a4a2a;
+    border-radius: 4px;
+    background: #000;
+}

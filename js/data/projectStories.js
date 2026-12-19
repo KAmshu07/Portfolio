@@ -36,24 +36,28 @@ export const projectStories = {
         subtitle: 'Building a Live Game',
         chapters: [
             {
-                heading: 'The Challenge',
-                text: "Multiplayer Mahjong with real-time gameplay across mobile devices with unreliable connections. The game server can't trust the client, the client can't wait for the server, and every edge case is someone's money.",
+                heading: 'The Problem',
+                text: "Four people play Mahjong on four phones, and phones lose signal. The game has to stay fair and keep moving anyway.",
             },
             {
-                heading: 'The Socket Framework',
-                text: "Built a custom event-driven socket framework on Socket.IO. Type-safe message contracts between Unity C# client and TypeScript server. Automatic serialization. The same pattern that makes the event bus in the 8 reusable systems work \u2014 scaled up to production.",
+                heading: 'The Server Decides',
+                text: "The server runs the rules and the clock. Phones only send what the player wants to do, so nobody can cheat the timer by changing the time on their phone.",
             },
             {
-                heading: 'Reconnection',
-                text: "Mobile players lose connection constantly. The reconnection system snapshots game state server-side, detects disconnects within 2 seconds, and seamlessly resynchronizes the client. If they don't return, a bot takes over \u2014 no one else's game is ruined.",
+                heading: 'Reconnects',
+                text: "A call comes in, the app goes to the background, the train enters a tunnel. I worked through ten ways a player can drop out, so they come back to the same match with the full table in front of them.",
             },
             {
-                heading: 'Ranked Matchmaking',
-                text: "34-tier skill rating system. Players are matched by skill, not just availability. 7,400+ ranked players competing. The algorithm balances queue times against match quality \u2014 too strict and people wait, too loose and matches are unfair.",
+                heading: 'Ranked Play',
+                text: "Players wait in one queue that is checked every 3 seconds. It looks for close ranks first, then widens the search, so nobody waits forever.",
+            },
+            {
+                heading: 'Changing a Live Game',
+                text: "Art, items, prices and events live on the server, not in the app. We can turn on a Halloween event without asking anyone to update.",
             },
             {
                 heading: 'The Team',
-                text: "Seven engineers. Leading here means owning the architecture, the reviews and the sprint plan — then taking the problems nobody else can unblock. The 8 reusable systems came out of exactly that: each one extracted the second time someone hit the same wall, so the team stopped paying for it twice.",
+                text: "Four of us build it. I lead the team and the releases, and stay close to the code.",
             },
         ],
     },
@@ -62,42 +66,42 @@ export const projectStories = {
         subtitle: 'Starting from Zero',
         chapters: [
             {
-                heading: 'Why Build an Engine?',
-                text: "Unity and Unreal handle everything. That's the problem. When something breaks at the engine level, most developers are stuck. Building a custom engine means understanding what actually happens between your code and the pixels on screen.",
+                heading: 'Why Build One?',
+                text: "Unity and Unreal do this work for you. I wanted to know what that work is.",
             },
             {
-                heading: 'The Architecture',
-                text: "Entity Component System from scratch. Not Unity's version \u2014 a pure ECS where entities are just IDs, components are just data, and systems process them. The separation matters when you need to reason about performance at the instruction level.",
+                heading: 'The Loop',
+                text: "Physics runs in fixed steps, so a slow frame does not change how the ball moves. A cap on the steps stops one bad frame from freezing the game.",
             },
             {
-                heading: 'Physics',
-                text: "Collision detection, resolution, and response. Broad phase with spatial hashing, narrow phase with SAT. Every physics tutorial gets the easy case right. The hard part is stacking \u2014 multiple objects resting on each other without jittering or sinking.",
+                heading: 'Collisions',
+                text: "Boxes and circles hit each other, and each hit pushes them apart with the right force. Materials decide the rest: rubber bounces, ice slides.",
             },
             {
-                heading: 'The Result',
-                text: "A 2D engine in C++/SFML with physics simulation, ECS architecture, and AI opponents across 3 difficulty levels. More importantly: the deep understanding that made InstaReload possible. You don't patch IL unless you know what's underneath.",
+                heading: 'The Test',
+                text: "I built Pong on top of it, with two-player mode and an AI opponent at three levels.",
             },
         ],
     },
-    ALNAHSHA: {
-        title: 'Alnahsha Run',
-        subtitle: 'The First Five Million',
+    RECURVE: {
+        title: 'Recurve',
+        subtitle: 'Finding a Real Arrow',
         chapters: [
             {
-                heading: 'The Start',
-                text: "An endless runner at DeftSoft. The brief was straightforward \u2014 build a game, ship it, see what happens. What happened was 5 million downloads.",
+                heading: 'The Idea',
+                text: "Use a normal bow, shoot at a projected target on a wall, and let the game score it like any other hit.",
             },
             {
-                heading: 'Player-Driven Iteration',
-                text: "The first version shipped and the metrics told the story. Session length was short. Drop-off was high. Instead of guessing, every update was driven by player data. Engagement improved 30% through systematic iteration, not inspiration.",
+                heading: 'Feeling the Hit',
+                text: "An Arduino sits on the board. When an arrow lands, it feels the impact and tells the game.",
             },
             {
-                heading: 'The Engineering Discipline',
-                text: "Introduced TDD to the team. User ratings improved by 1.5 stars \u2014 not because of features, but because bugs stopped reaching players. Built procedural generation tools that cut level design time by 40%.",
+                heading: 'Finding the Tip',
+                text: "The game takes a photo at that moment. OpenCV finds the arrow in it, works out which way it points, and marks the exact spot of the tip.",
             },
             {
-                heading: 'The Lesson',
-                text: "5 million people used something I built. That changes how you think about code. Every shortcut is a million-user bug. Every optimization reaches millions of devices. The discipline from this project powered everything that came after.",
+                heading: 'Whose Arrow?',
+                text: "Four people can play in turns. Each new arrow belongs to the player whose turn it was, so old arrows on the wall do not confuse it.",
             },
         ],
     },

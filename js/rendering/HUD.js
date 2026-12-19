@@ -50,7 +50,7 @@ export function drawBottomHUD(nearB, w, h) {
     if (nearB) {
         ctx.font = `700 ${HUD_LABEL_FONT_SIZE}px ${FONT_PIXEL}`;
         ctx.fillStyle = COLOR_GOLD;
-        ctx.fillText(nearB.label, w / 2, h - HUD_LABEL_Y_OFFSET);
+        ctx.fillText(nearB.label.replaceAll('_', ' '), w / 2, h - HUD_LABEL_Y_OFFSET);
         // nearB exists only while the panel is already open \u2014 the hint line carries what is
         // still available to press here, never an instruction the player has already followed.
         const hints = [];

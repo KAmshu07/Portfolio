@@ -9,22 +9,22 @@ export const guideDialogueTiers = {
     ],
     1: [
         'You are beginning to see the picture. There is much more east of here.',
-        'The castle holds the flagship — 14,000 players. Worth the walk.',
+        'The castle holds Pongz, a live game. Worth the walk.',
         'Every building connects to the others. Watch for the threads.',
     ],
     2: [
         'Halfway through the kingdom. The pattern is becoming clear.',
-        'One engineer, everything from C++ to cloud deployment.',
+        'Try the archery range. That bow is real.',
         'The forge has a story worth reading. Press [F] when you are close.',
     ],
     3: [
         'Nearly everything explored. The Crossing lies to the south.',
-        'You came in asking how one person builds all this. Getting clearer?',
+        'Have you watched the arrow land yet?',
         'When you are ready, the contact house has everything you need.',
     ],
     4: [
         'The full kingdom, explored. Not many make it this far.',
-        'The question was how. Now you know the answer.',
+        'Thank you for walking all of it.',
         'The Crossing awaits. Everything you need is at the contact house.',
     ],
 };
@@ -34,18 +34,18 @@ export const npcDialogue = [
     guideDialogueTiers[0],
     // 1: Monk — monastery/archery/monument
     [
-        'Eight systems. All reusable. The monastery holds them.',
+        'The monastery keeps the tools the whole team shares.',
         'FlowUI draws visitors from beyond the kingdom walls.',
     ],
     // 2: Woodcutter — trees, tech house
     [
-        'Fifteen tools in the tech house. Every one battle-tested.',
-        'C++ to Docker. Quite the range for one woodsman to guard.',
+        'The tech house keeps every tool he uses.',
+        'C++ to TypeScript. Quite a range for one woodsman to guard.',
     ],
     // 3: Gold Carrier — monument to castle
     [
-        'Gold flows from every match. Sixty-two thousand and counting.',
-        'Seven builders at the castle. One leads the charge.',
+        'Every receipt at the castle works once. Only once.',
+        'Four builders at the castle. One leads them.',
     ],
     // 4: Shepherd — sheep area
     [
@@ -54,13 +54,13 @@ export const npcDialogue = [
     ],
     // 5: Border Guard (Black Lancer) — perimeter
     [
-        'Docker on Cloud Run keeps the kingdom running.',
-        'CI/CD pipelines never sleep. Neither does the border guard.',
+        'Lose your way? The castle always lets you back to the same table.',
+        'The castle keeps the clock. Nobody cheats the timer.',
     ],
     // 6: Miner — tower/barracks
     [
         'The tower was built from bedrock. C++ and SFML. Nothing borrowed.',
-        'Five million downloads from the barracks. The mine never runs dry.',
+        'Keep your finger on the board at the barracks. Mind the bombs.',
     ],
     // 7: Gate Warrior — gate/path/tech house
     [
@@ -74,12 +74,12 @@ export const npcDialogue = [
     ],
     // 9: Builder — barracks/tower
     [
-        'The barracks shipped five million. The tower was built from nothing.',
+        'The barracks hold his first game. The tower was built from nothing.',
         'Same engineer, different problems. Both solved.',
     ],
     // 10: Castle Guard (Blue Warrior) — castle perimeter
     [
-        'Twenty-eight hundred visitors every day. The castle thrives.',
-        'Seven thousand ranked warriors in the tournament.',
+        'The castle changes its banners without closing its gates.',
+        'Ranked warriors are matched every three seconds.',
     ],
 ];

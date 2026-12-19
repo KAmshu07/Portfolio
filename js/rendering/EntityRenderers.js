@@ -132,7 +132,7 @@ export const renderers = {
         if (b.nameplateAlpha > 0.01) {
             ctx.globalAlpha = b.nameplateAlpha;
             const slideY = (1 - b.nameplateAlpha) * NAMEPLATE_SLIDE_DIST;
-            drawNameplate(b.label, item.sx + b.w / 2, item.sy - NAMEPLATE_Y_OFFSET + slideY);
+            drawNameplate(b.label.replaceAll('_', ' '), item.sx + b.w / 2, item.sy - NAMEPLATE_Y_OFFSET + slideY);
             ctx.globalAlpha = 1;
         }
     },

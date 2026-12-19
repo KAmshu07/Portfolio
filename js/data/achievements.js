@@ -10,7 +10,7 @@ export const achievementDefs = [
     {
         id: 'castle',
         title: 'The Flagship',
-        desc: 'See Pongz \u2014 14K players and counting',
+        desc: 'See Pongz, a live multiplayer Mahjong game',
         type: 'visit',
         building: 'PONGZ',
     },
@@ -19,7 +19,7 @@ export const achievementDefs = [
         title: 'The Proving Grounds',
         desc: 'Explore 3+ projects',
         type: 'visitCount',
-        buildings: ['PONGZ', 'ALNAHSHA', 'ENGINE', 'RECURVE', 'SYSTEMS', 'INSTA_RELOAD'],
+        buildings: ['PONGZ', 'FINGER_ROYALE', 'ENGINE', 'RECURVE', 'SYSTEMS', 'INSTA_RELOAD'],
         count: 3,
     },
     {

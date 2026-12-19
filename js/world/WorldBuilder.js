@@ -105,7 +105,7 @@ function bCenter(label) { const bld = b(label); return { x: bld.x + bld.w / 2, y
 const T = namedTrees;
 export const landmarks = {
     castle:     bCenter('PONGZ'),
-    barracks:   bCenter('ALNAHSHA'),
+    barracks:   bCenter('FINGER_ROYALE'),
     tower:      { x: b('ENGINE').x, y: b('ENGINE').y + b('ENGINE').h },
     archery:    { x: b('RECURVE').x + b('RECURVE').w / 2, y: b('RECURVE').y },
     monastery:  { x: b('SYSTEMS').x + b('SYSTEMS').w / 2, y: b('SYSTEMS').y },
@@ -218,7 +218,7 @@ export const npcs = [
         waypoints: [
             { x: L.tower.x + 30, y: L.tower.y - 100, idle: 200 },
             { x: T.border.x - 30, y: T.border.y, idle: 180 },
-            { x: b('ALNAHSHA').x - 30, y: b('ALNAHSHA').y + b('ALNAHSHA').h + 20, idle: 100 },
+            { x: b('FINGER_ROYALE').x - 30, y: b('FINGER_ROYALE').y + b('FINGER_ROYALE').h + 20, idle: 100 },
         ],
         idleAsset: 'pawnPickIdle', runAsset: 'pawnPickRun',
         speed: 0.45,
@@ -250,11 +250,11 @@ export const npcs = [
     // Builder (Yellow Pawn w/ Hammer) — works near barracks and tower
     {
         ...NPC_DEFAULTS,
-        x: b('ALNAHSHA').x + 50, y: b('ALNAHSHA').y + b('ALNAHSHA').h + 20,
+        x: b('FINGER_ROYALE').x + 50, y: b('FINGER_ROYALE').y + b('FINGER_ROYALE').h + 20,
         waypoints: [
-            { x: b('ALNAHSHA').x + 50, y: b('ALNAHSHA').y + b('ALNAHSHA').h + 30, idle: 250 },
+            { x: b('FINGER_ROYALE').x + 50, y: b('FINGER_ROYALE').y + b('FINGER_ROYALE').h + 30, idle: 250 },
             { x: b('ENGINE').x + 50, y: b('ENGINE').y + b('ENGINE').h + 30, idle: 200 },
-            { x: (b('ALNAHSHA').x + b('ENGINE').x) / 2, y: b('ALNAHSHA').y + b('ALNAHSHA').h + 50, idle: 120 },
+            { x: (b('FINGER_ROYALE').x + b('ENGINE').x) / 2, y: b('FINGER_ROYALE').y + b('FINGER_ROYALE').h + 50, idle: 120 },
         ],
         idleAsset: 'pawnHammerIdle', runAsset: 'pawnHammerRun',
         speed: 0.45,
